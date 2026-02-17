@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cerswdwa4nm44"]
+
+[ext_resource type="Script" uid="uid://byumkbwf4e5yt" path="res://nobody_who_chat.gd" id="1_7voku"]
+
+[node name="Control" type="Control" unique_id=571699806]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 105.0
+offset_top = 83.0
+offset_right = 145.0
+offset_bottom = 123.0
+
+[node name="user" type="TextEdit" parent="." unique_id=1963115197]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -2.3500001
+anchor_top = -1.825
+anchor_right = 8.225
+anchor_bottom = 4.5
+offset_left = 41.000008
+offset_top = 33.0
+offset_right = -174.0
+
+[node name="bot" type="TextEdit" parent="." unique_id=1139588975]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -2.3500001
+anchor_top = -1.825
+anchor_right = 8.225
+anchor_bottom = 4.5
+offset_left = 290.0
+offset_top = 35.0
+offset_right = 689.0
+offset_bottom = 279.0
+
+[node name="Button" type="Button" parent="." unique_id=1199514048]
+layout_mode = 0
+offset_left = 114.0
+offset_top = 194.0
+offset_right = 149.0
+offset_bottom = 225.0
+text = "Say"
+
+[node name="NobodyWhoModel" type="NobodyWhoModel" parent="." unique_id=1622144014]
+model_path = "res://models/Qwen_Qwen3-0.6B-Q4_K_M.gguf"
+
+[node name="NobodyWhoChat" type="NobodyWhoChat" parent="." unique_id=528768737 node_paths=PackedStringArray("model_node")]
+model_node = NodePath("../NobodyWhoModel")
+script = ExtResource("1_7voku")
+
+[node name="tts_voices" type="OptionButton" parent="." unique_id=543132183]
+layout_mode = 0
+offset_left = -69.0
+offset_top = 281.0
+offset_right = 152.0
+offset_bottom = 323.0
+
+[connection signal="pressed" from="Button" to="NobodyWhoChat" method="_on_button_pressed"]
